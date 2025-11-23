@@ -28,7 +28,8 @@ export default function Home() {
 
   const bookingMutation = useMutation({
     mutationFn: async (data: InsertBooking) => {
-      return await apiRequest<Booking>("POST", "/api/bookings", data);
+      const res = await apiRequest("POST", "/api/bookings", data);
+      return await res.json() as Booking;
     },
     onSuccess: (booking) => {
       queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
